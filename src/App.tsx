@@ -1,29 +1,33 @@
-import StatusRail from "./components/StatusRail";
-import IncidentRoom from "./components/IncidentRoom";
-import LiveBar from "./components/LiveBar";
-import IncidentTimeline from "./components/IncidentTimeline";
-import SafeFixDeck from "./components/SafeFixDeck";
-import TopologyHealing from "./components/TopologyHealing";
-import TrustZone from "./components/TrustZone";
-import PlanMatrix from "./components/PlanMatrix";
-import GetKeysCTA from "./components/GetKeysCTA";
-import OpsFooter from "./components/OpsFooter";
+import Nav from "./components/Nav";
+import AuroraHero from "./components/AuroraHero";
+import LogoMarquee from "./components/LogoMarquee";
+import LoopReveal from "./components/LoopReveal";
+import BentoFeatures from "./components/BentoFeatures";
+import NumberCanvas from "./components/NumberCanvas";
+import LiveProductCut from "./components/LiveProductCut";
+import Comparison from "./components/Comparison";
+import Voices from "./components/Voices";
+import PricingClean from "./components/PricingClean";
+import Manifesto from "./components/Manifesto";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <StatusRail />
+      <Nav />
       <main>
-        <IncidentRoom />
-        <LiveBar />
-        <IncidentTimeline />
-        <SafeFixDeck />
-        <TopologyHealing />
-        <TrustZone />
-        <PlanMatrix />
-        <GetKeysCTA />
+        <AuroraHero />
+        <LogoMarquee />
+        <LoopReveal />
+        <BentoFeatures />
+        <LiveProductCut />
+        <NumberCanvas />
+        <Comparison />
+        <Voices />
+        <PricingClean />
+        <Manifesto />
       </main>
-      <OpsFooter />
+      <Footer />
     </div>
   );
 }
