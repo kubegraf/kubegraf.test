@@ -1,0 +1,47 @@
+const COLS = [
+  { t: "Product", l: ["Incident room", "SafeFix™", "Topology", "Playback", "Status"] },
+  { t: "Operate", l: ["Self-host", "Cloud", "Air-gap", "Helm chart", "CLI"] },
+  { t: "Trust", l: ["SOC 2 report", "ISO certs", "DPA", "Subprocessors"] },
+  { t: "Company", l: ["About", "Customers", "Press", "Careers"] },
+];
+
+export default function OpsFooter() {
+  return (
+    <footer className="border-t border-rule bg-bg-2/50">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_repeat(4,1fr)]">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-md bg-bg-3 ring-1 ring-rule-strong">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" fill="none" stroke="#22d3ee" strokeWidth="1.4" />
+                <circle cx="12" cy="12" r="2.4" fill="#a78bfa" />
+              </svg>
+            </span>
+            <span className="text-[16px] font-semibold tracking-tight">KubeGraf</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-dim">/ test</span>
+          </div>
+          <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-ink-muted">
+            The autonomous AI SRE for Kubernetes. Detects · correlates · proposes · resolves — with the receipt to prove it.
+          </p>
+        </div>
+        {COLS.map((c) => (
+          <div key={c.t}>
+            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ink-dim">{c.t}</div>
+            <ul className="mt-3 space-y-2">
+              {c.l.map((x) => <li key={x}><a href="#" className="text-[13px] text-ink-muted hover:text-ink">{x}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-rule px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-2 font-mono text-[11px] text-ink-dim sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} KubeGraf · this is the test build · v1.0</p>
+          <p className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald blip" />
+            ALL SYSTEMS OPERATIONAL · UPTIME 99.997%
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

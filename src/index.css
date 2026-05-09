@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #070a12;
+  --color-bg-2: #0c1020;
+  --color-bg-3: #131830;
+  --color-bg-4: #1c2444;
+
+  --color-rule: rgba(180, 220, 255, 0.06);
+  --color-rule-strong: rgba(180, 220, 255, 0.14);
+  --color-rule-stronger: rgba(180, 220, 255, 0.22);
+
+  --color-ink: #e6ebf8;
+  --color-ink-muted: #97a3c2;
+  --color-ink-dim: #5b6685;
+
+  --color-cyan: #22d3ee;
+  --color-cyan-2: #67e8f9;
+  --color-violet: #a78bfa;
+  --color-violet-2: #c4b5fd;
+  --color-emerald: #10b981;
+  --color-emerald-2: #34d399;
+  --color-amber: #f59e0b;
+  --color-amber-2: #fcd34d;
+  --color-rose: #f43f5e;
+  --color-rose-2: #fb7185;
+
+  --font-sans: "Inter", "Söhne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+
+::selection { background: var(--color-cyan); color: var(--color-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+@keyframes pod-flash {
+  0%, 100% { fill-opacity: 0.7; }
+  50% { fill-opacity: 1; }
+}
+.pod-flash { animation: pod-flash 1.4s ease-in-out infinite; }
+
+@keyframes signal-flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.signal-flow { stroke-dasharray: 4 6; animation: signal-flow 1.6s linear infinite; }
+
+@keyframes mttr-tick { from { opacity: 0.7; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+.mttr-tick { animation: mttr-tick 600ms ease-out both; }
+
+@keyframes scan-vert {
+  from { transform: translateY(-100%); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  to { transform: translateY(100%); opacity: 0; }
+}
+.scan-vert { animation: scan-vert 6s linear infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 2.4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+
+@keyframes packet-glide {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+@keyframes type-in { from { width: 0; } to { width: 100%; } }
+.type-in { display: inline-block; overflow: hidden; white-space: nowrap; animation: type-in 1.6s steps(28) both; }
+
+@keyframes blip-fade { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.blip { animation: blip-fade 1.4s ease-in-out infinite; }
+
+.fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(180,220,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180,220,255,0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes counter-flip { 0% { transform: rotateX(-90deg); opacity: 0; } 100% { transform: rotateX(0); opacity: 1; } }
+.counter-flip { animation: counter-flip 400ms ease-out both; transform-origin: center bottom; }
+
+@keyframes bar-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-rise { transform-origin: bottom; animation: bar-rise 800ms ease-out both; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -16px); }
+}
+.drift { animation: drift 16s ease-in-out infinite; }
